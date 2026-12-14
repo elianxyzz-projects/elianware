@@ -1,4 +1,4 @@
--- AeroV4 Lite: pinned upstream UI, module allowlist for BedWars.
+-- Elianware: pinned upstream UI, module allowlist for BedWars.
 -- This repository does not contain or redistribute the upstream UI or module sources.
 -- Upstream: https://github.com/wrealaero/aerov4
 
@@ -55,10 +55,10 @@ local function rejectAndUninject(message)
         end
         if not parent then parent = game:GetService('CoreGui') end
 
-        local existing = parent:FindFirstChild('AeroV4LiteExecutorError')
+        local existing = parent:FindFirstChild('ElianwareExecutorError')
         if existing then existing:Destroy() end
         local screen = Instance.new('ScreenGui')
-        screen.Name = 'AeroV4LiteExecutorError'
+        screen.Name = 'ElianwareExecutorError'
         screen.IgnoreGuiInset = true
         screen.ResetOnSpawn = false
         screen.DisplayOrder = 999999
@@ -88,7 +88,7 @@ local function rejectAndUninject(message)
         title.TextSize = 15
         title.TextColor3 = Color3.fromRGB(255, 115, 125)
         title.TextXAlignment = Enum.TextXAlignment.Left
-        title.Text = 'AeroV4 Lite - Unsupported executor'
+        title.Text = 'Elianware - Unsupported executor'
         title.Parent = frame
         local detail = Instance.new('TextLabel')
         detail.BackgroundTransparency = 1
@@ -107,16 +107,16 @@ local function rejectAndUninject(message)
         end)
     end)
     if not ok then
-        warn('[AeroV4 Lite] Could not display top-right error: ' .. tostring(err))
+        warn('[Elianware] Could not display top-right error: ' .. tostring(err))
         pcall(function()
             game:GetService('StarterGui'):SetCore('SendNotification', {
-                Title = 'AeroV4 Lite: Unsupported executor',
+                Title = 'Elianware: Unsupported executor',
                 Text = message,
                 Duration = 15
             })
         end)
     end
-    warn('[AeroV4 Lite] Load aborted and existing instance uninject attempted: ' .. message)
+    warn('[Elianware] Load aborted and existing instance uninject attempted: ' .. message)
 end
 
 if not executorKind then
@@ -124,13 +124,13 @@ if not executorKind then
     return nil
 end
 
-print('[AeroV4 Lite] Selected executor: ' .. executorKind)
+print('[Elianware] Selected executor: ' .. executorKind)
 
 
 -- The module set below is specific to Roblox BedWars.
 local BEDWARS_GAME_ID = 2619619496
 if game.GameId ~= BEDWARS_GAME_ID then
-    error('[AeroV4 Lite] This build only supports Roblox BedWars (GameId 2619619496).')
+    error('[Elianware] This build only supports Roblox BedWars (GameId 2619619496).')
 end
 
 -- Pinning this known upstream snapshot prevents unexpected upstream changes.
@@ -138,7 +138,7 @@ local UPSTREAM_COMMIT = 'b723802d331778a362bfbd475fc2fb6f831c3fc1'
 local UPSTREAM_BASE = 'https://raw.githubusercontent.com/wrealaero/aerov4/' .. UPSTREAM_COMMIT .. '/'
 local DEFAULT_SELF_URL = 'https://raw.githubusercontent.com/elianxyzz-projects/elianware/main/loader.lua'
 local env = getgenv()
-local SELF_URL = env.AeroV4LiteURL or DEFAULT_SELF_URL
+local SELF_URL = env.ElianwareURL or DEFAULT_SELF_URL
 
 -- Verify essential executor capabilities before modifying cached files.
 for _, fnName in ipairs({
@@ -146,21 +146,21 @@ for _, fnName in ipairs({
     'isfile', 'isfolder', 'makefolder', 'listfiles'
 }) do
     if type(env[fnName]) ~= 'function' and type(_G[fnName]) ~= 'function' then
-        error('[AeroV4 Lite] Your executor is missing ' .. fnName .. '. Cannot safely load.')
+        error('[Elianware] Your executor is missing ' .. fnName .. '. Cannot safely load.')
     end
 end
 
-print('[AeroV4 Lite] Starting original AeroV4 UI on ' .. executorKind)
+print('[Elianware] Starting original AeroV4 UI on ' .. executorKind)
 
 if SELF_URL ~= nil and (type(SELF_URL) ~= 'string'
     or not SELF_URL:match('^https://raw%.githubusercontent%.com/.+/loader%.lua$')) then
-    error('[AeroV4 Lite] AeroV4LiteURL must be a raw.githubusercontent.com URL ending with /loader.lua')
+    error('[Elianware] ElianwareURL must be a raw.githubusercontent.com URL ending with /loader.lua')
 end
 
 local function replaceOnce(haystack, needle, replacement, label)
     local startPos, endPos = haystack:find(needle, 1, true)
     if not startPos then
-        error('[AeroV4 Lite] Upstream main.lua is incompatible (missing ' .. label .. '). No code executed.')
+        error('[Elianware] Upstream main.lua is incompatible (missing ' .. label .. '). No code executed.')
     end
     return haystack:sub(1, startPos - 1) .. replacement .. haystack:sub(endPos + 1)
 end
@@ -170,7 +170,7 @@ local function getUpstream(path)
         return game:HttpGet(UPSTREAM_BASE .. path, true)
     end)
     if not success or type(content) ~= 'string' or content == '' or content == '404: Not Found' then
-        error('[AeroV4 Lite] Could not retrieve pinned upstream file ' .. path .. ': ' .. tostring(content))
+        error('[Elianware] Could not retrieve pinned upstream file ' .. path .. ': ' .. tostring(content))
     end
     return content
 end
@@ -247,7 +247,7 @@ local filterCode = [==[
                 end
                 local ok, err = pcall(function() vape:Remove(moduleName) end)
                 if not ok then
-                    warn('[AeroV4 Lite] Could not remove ' .. moduleName .. ': ' .. tostring(err))
+                    warn('[Elianware] Could not remove ' .. moduleName .. ': ' .. tostring(err))
                 end
             end
         end
@@ -512,7 +512,7 @@ local filterCode = [==[
                 if module.Enabled and type(module.Toggle) == 'function' then
                     local ok, err = pcall(function() module:Toggle() end)
                     if not ok then
-                        warn('[AeroV4 Lite] Could not disable active module: ' .. tostring(err))
+                        warn('[Elianware] Could not disable active module: ' .. tostring(err))
                     end
                 end
             end
@@ -882,7 +882,7 @@ local filterCode = [==[
                     end
                 end)
             else
-                warn('[AeroV4 Lite] Warning UI unavailable: ClickGui not found')
+                warn('[Elianware] Warning UI unavailable: ClickGui not found')
             end
         end
 
@@ -918,7 +918,7 @@ local filterCode = [==[
             for moduleName in pairs(keep) do
                 if not ((vape.Modules and vape.Modules[moduleName])
                     or (vape.Legit and vape.Legit.Modules and vape.Legit.Modules[moduleName])) then
-                    warn('[AeroV4 Lite] Missing upstream module: ' .. moduleName)
+                    warn('[Elianware] Missing upstream module: ' .. moduleName)
                 end
             end
         end
@@ -941,7 +941,7 @@ if SELF_URL then
         'local LOADER_URL = ' .. string.format('%q', SELF_URL),
         'teleport loader URL')
     local marker = '\n\t\tif identifyexecutor and ({identifyexecutor()})[1] == \'Potassium\' then'
-    local queuePrefix = 'getgenv().AeroV4LiteURL = ' .. string.format('%q', SELF_URL) .. '\n'
+    local queuePrefix = 'getgenv().ElianwareURL = ' .. string.format('%q', SELF_URL) .. '\n'
     newMain = replaceOnce(newMain, marker,
         '\n\t\tteleportScript = ' .. string.format('%q', queuePrefix) .. ' .. teleportScript' .. marker,
         'teleport queue context')
@@ -963,7 +963,7 @@ local imageOK, imageBytes = pcall(function() return game:HttpGet(imageURL, true)
 if imageOK and type(imageBytes) == 'string' and #imageBytes > 1000 then
     writefile('aerov4/assets/new/elian.png', imageBytes)
 else
-    warn('[AeroV4 Lite] Could not download custom Elian banner')
+    warn('[Elianware] Could not download custom Elian banner')
 end
 
 local customGUI = getUpstream('guis/new.lua')
@@ -993,7 +993,7 @@ local windowToken = 'window.Parent = clickgui'
 local windowCount
 customGUI, windowCount = customGUI:gsub(windowToken, windowToken .. '\n\t\taeroLiteBlueGradient(window, false)')
 if windowCount < 3 then
-    error('[AeroV4 Lite] Expected category/menu windows were not found for blue gradient')
+    error('[Elianware] Expected category/menu windows were not found for blue gradient')
 end
 customGUI = replaceOnce(customGUI,
     'modulebutton.Parent = children',
@@ -1068,13 +1068,13 @@ writefile('aerov4/games/universal.lua', universalSource)
 local function capSlider(source, marker, cap)
     local first, last = source:find(marker, 1, true)
     if not first or source:find(marker, last + 1, true) then
-        error('[AeroV4 Lite] Unexpected slider registration: ' .. marker)
+        error('[Elianware] Unexpected slider registration: ' .. marker)
     end
     local head, tail = source:sub(1, last), source:sub(last + 1)
     local changed, count = tail:gsub('^(%s*Name%s*=%s*[^,\n]+,%s*.-Min%s*=%s*%d+,%s*)Max%s*=%s*%d+,(%s*)Default%s*=%s*%d+,', function(prefix, spacing)
         return prefix .. 'Max = ' .. cap .. ',' .. spacing .. 'Default = ' .. cap .. ', AeroLiteCap = true,'
     end, 1)
-    if count ~= 1 then error('[AeroV4 Lite] Slider layout changed: ' .. marker) end
+    if count ~= 1 then error('[Elianware] Slider layout changed: ' .. marker) end
     return head .. changed
 end
 
@@ -1085,7 +1085,7 @@ local function patchHitFix(source)
     local first = source:find(startMarker, 1, true)
     local last = first and source:find(endMarker, first, true)
     if not first or not last or not source:sub(first, last - 1):find("Name = 'HitFix'", 1, true) then
-        error('[AeroV4 Lite] HitFix block changed; cannot apply HitFix compatibility patch.')
+        error('[Elianware] HitFix block changed; cannot apply HitFix compatibility patch.')
     end
     local replacement = [==[
 run(function()
@@ -1375,6 +1375,6 @@ writefile('aerov4/games/' .. tostring(gameFileId) .. '.lua', bedwarsSource)
 local originalDownloader = getUpstream('downloader.lua')
 local runDownloader, compileError = loadstring(originalDownloader, 'aerov4-lite-downloader')
 if not runDownloader then
-    error('[AeroV4 Lite] Original downloader could not be compiled: ' .. tostring(compileError))
+    error('[Elianware] Original downloader could not be compiled: ' .. tostring(compileError))
 end
 return runDownloader()
