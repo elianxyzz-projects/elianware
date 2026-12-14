@@ -215,7 +215,7 @@ local filterCode = [==[
             DamageTakenGraph = true,
             MovementSpeedGraph = true,
             PhaseMine = true,
-            Killaura = true
+            KitSpy = true
 
         }
         local keepCategories = {
@@ -232,7 +232,6 @@ local filterCode = [==[
             Kits = true,
             Minigames = true,
             Legit = true,
-            ['Experimental (Ban)'] = false,
             Debug = true
         }
         local function pruneModules(tab)
@@ -1179,7 +1178,7 @@ local bedwarsSource = getUpstream('games/' .. tostring(gameFileId) .. '.lua')
 if gameFileId == 6872274481 then
     bedwarsSource = bedwarsSource:gsub('\r\n', '\n')
     bedwarsSource = capSlider(bedwarsSource, 'Attack = Reach:CreateSlider({', 16)
-    bedwarsSource = capSlider(bedwarsSource, 'Mine = Reach:CreateSlider({', 20)
+    bedwarsSource = capSlider(bedwarsSource, 'Mine = Reach:CreateSlider({', 25)
     bedwarsSource = capSlider(bedwarsSource, 'FOV = SilentAim:CreateSlider({', 80)
     bedwarsSource = patchHitFix(bedwarsSource)
 end
